@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home NOC</title><link rel="stylesheet" href="app.css"></head><body>
+<header class="top"><h1>Home NOC</h1>
+<nav aria-label="Pages"><button data-tab="home" class="on" aria-current="page">Home</button><button data-tab="things">Devices<i class="badge" id="n-things" hidden></i></button><button data-tab="web">Internet</button><button data-tab="safe">Safety<i class="badge" id="n-safe" hidden></i></button><button data-tab="learn">Learn</button></nav>
+<span id="live" title="Everything on this page updates by itself"><i></i><span id="live-t">Live</span></span><button id="b-set" class="setb" popovertarget="sets"></button></header>
+<div id="sets" popover><h2>Settings</h2>
+  <button role="switch" id="b-tech"><span><b>Technical details</b><small>Show addresses, codes and exact times</small></span><i></i></button>
+  <button role="switch" id="b-theme"><span><b>Dark colours</b><small>Easier on the eyes at night</small></span><i></i></button>
+  <button role="switch" id="b-sound"><span><b>Alert sound</b><small>Beep when something needs you</small></span><i></i></button>
+  <button role="switch" id="b-bell"><span><b>Windows notifications</b><small>Pop up even when this page is hidden</small></span><i></i></button>
+  <button role="switch" id="b-full"><span><b>Full screen</b><small>Good for a spare monitor</small></span><i></i></button></div>
+<p id="demo" class="bar-msg" hidden>This is sample data. Close it and run START.bat to see your real network.</p>
+<p id="gone" class="bar-msg" hidden></p>
+
+<main id="home"><div class="bento">
+  <section class="tile status" id="t-status"><div class="st-text"><h2 id="s-word">Checking</h2><p id="s-sub">Testing your connection</p></div><ul id="s-path"></ul><div id="house"></div></section>
+  <section class="tile todo"><div class="hd"><h3>What to do</h3><p id="td-sum"></p></div><ol id="todo"></ol></section>
+  <section class="tile map"><div class="hd"><h3>Servers around the world</h3><p>Each dot leaving home is a real request. Closer servers answer sooner.</p></div><svg id="map" viewBox="27 2 322 134" role="img" aria-label="World map of server response times"></svg><div id="cities"></div></section>
+  <section class="tile feed"><div class="hd"><h3>Live responses</h3><i class="beat"></i></div><ol id="feed"></ol></section>
+  <section class="tile good"><div class="hd"><h3>What works well right now</h3></div><ul id="fit"></ul><p class="fine">A guide, based on your latest tests.</p></section>
+  <section class="tile speed"><div class="hd"><h3>Speed test</h3></div><div id="gauge"></div><button id="b-speed" class="go">Run speed test</button><div id="sp-log"></div></section>
+  <section class="tile alerts" id="t-alerts"><div class="hd"><h3>What just happened</h3><button id="b-clear" class="small">Clear</button></div><ol id="alerts"></ol></section>
+  <section class="tile svc"><div class="hd"><h3>Apps and sites</h3><p id="v-sum"></p></div><div id="services"></div></section>
+  <section class="tile wifi"><div class="hd"><h3>Your Wi-Fi</h3></div><div id="wifi"></div></section>
+  <section class="tile traffic"><div class="hd"><h3>This PC is using</h3></div><div class="tr-n"><span><b id="t-down">0</b> Mbps download</span><span><b id="t-up">0</b> upload</span></div><svg id="chart" viewBox="0 0 300 80" preserveAspectRatio="none" aria-hidden="true"></svg></section>
+</div></main>
+
+<main id="things" hidden><div class="bento">
+  <section class="tile review" id="review" hidden></section>
+  <section class="tile net"><div class="hd"><h3>Everything on your network</h3><p id="n-sum"></p><button id="b-scan" class="small">Look again</button></div><p id="n-scan"></p><div id="net"></div></section>
+  <section class="tile use"><div class="hd"><h3>Who uses the most data</h3><p id="u-from"></p></div><div class="use-g"><div class="use-l"><div id="u-now"></div><div id="u-days"></div><p class="key" style="margin:8px 0 0"><i style="margin:0"></i>Download<i style="background:var(--yellow)"></i>Upload</p></div><div class="use-r"><div id="u-list"></div><div id="u-link"></div></div></div></section>
+</div></main>
+
+<main id="web" hidden>
+<div class="subs" data-subs="web"><button data-sub="s-hist" class="on">Speed and outages</button><button data-sub="s-game">Game ping</button><button data-sub="s-trip">Where your data goes</button><button data-sub="s-chan">Better Wi-Fi channel</button></div>
+<div class="bento" id="s-hist">
+  <section class="tile up"><div class="hd"><h3>Last 24 hours</h3><p id="u-sum"></p><p class="key"><i></i>Working<i class="x"></i>Internet was down<i class="none"></i>Not watched</p></div><div id="uptime"></div><div class="axis-t"><span>24 hours ago</span><span>12 hours ago</span><span>Now</span></div></section>
+  <section class="tile hrs"><div class="hd"><h3>When is your internet slowest?</h3><label class="auto">Test by itself <select id="h-auto"><option value="1">every hour</option><option value="3">every 3 hours</option><option value="6">every 6 hours</option><option value="0">never</option></select></label></div><p id="h-say"></p><div id="h-bars"></div><p class="fine">Average download speed at each hour, over 30 days. Each automatic test uses about 7 to 28 MB.</p></section>
+  <section class="tile rep-t"><div id="p-art"></div><h3>Report for your provider</h3><p id="p-say"></p><form id="p-form"><label>Provider<input name="provider" maxlength="60" placeholder="Name on your bill"></label><label>Account number<input name="account" maxlength="60"></label><label>Plan speed, Mbps<input name="plan_down" type="number" min="0" step="any"></label></form><div class="p-go"><select id="p-month" aria-label="Month"></select><a id="p-get" class="go" download>Download PDF</a></div></section>
+</div>
+<div class="bento" id="s-game" hidden>
+  <section class="tile gm"><div class="hd"><h3>Which game server is fastest for you?</h3></div><div id="g-pick" role="group" aria-label="Choose a game"></div>
+    <div class="g-grid"><div id="g-best" class="g-best wait"></div><div class="g-side"><ol id="g-rows"></ol></div></div>
+    <p class="g-foot"><span id="g-kind" class="kind"></span><span id="g-note"></span></p></section>
+  <section class="tile tips"><h3>How to lower your ping</h3><ul><li><b>Use a cable.</b> Wi-Fi adds delay and makes it jump.</li><li><b>No cable? Use 5 GHz Wi-Fi</b> and sit near the router.</li><li><b>Pause downloads and updates</b> while you play, on every device at home.</li><li><b>Pick the nearest server</b> in the game, if it lets you choose.</li></ul></section>
+</div>
+<div class="bento" id="s-trip" hidden>
+  <section class="tile route"><div class="hd"><h3>Where your data goes</h3><p id="r-sum"></p><form id="r-form"><label for="r-host">Follow it to</label><input id="r-host" list="r-list" maxlength="253" spellcheck="false" placeholder="google.com"><datalist id="r-list"><option value="8.8.8.8">Google DNS<option value="1.1.1.1">Cloudflare<option value="www.youtube.com"><option value="web.whatsapp.com"><option value="www.netflix.com"><option value="github.com"></datalist><button id="b-trace" class="small">Go</button></form></div><div id="r-story"></div><p class="r-cap" id="r-cap">Every machine on the way. Click one to see what it does.</p><ol id="route"></ol><p id="r-say" aria-live="polite" hidden></p></section>
+</div>
+<div class="bento" id="s-chan" hidden>
+  <section class="tile chan"><div class="hd"><h3>Find a quieter Wi-Fi channel</h3><p id="ch-sum"></p></div><p class="intro">A channel is like a radio station. When your neighbours use the same one, everyone slows down.</p><div id="ch"></div></section>
+</div></main>
+
+<main id="safe" hidden><div class="bento">
+  <section class="tile sec"><div class="hd"><h3>Security check</h3><p id="sec-say"></p><button id="b-sec" class="small">Check now</button></div><ol id="sec-list"></ol></section>
+  <section class="tile prot"><div class="hd"><h3>This PC&rsquo;s protection</h3></div><div id="security"></div></section>
+  <section class="tile progs"><div class="hd"><h3>Programs using the internet</h3></div><div id="programs"></div></section>
+</div></main>
+
+<main id="learn" hidden>
+<div class="subs" data-subs="learn"><button data-sub="l-words" class="on">What the words mean</button><button data-sub="drill">Practice: find the fault</button></div>
+<div id="l-words"></div><div id="drill" hidden></div></main>
+<dialog id="dev"></dialog>
+<script src="geo.js"></script><script src="art.js"></script><script src="app.js"></script><script src="insights.js"></script><script src="home.js"></script><script src="games.js"></script></body></html>
