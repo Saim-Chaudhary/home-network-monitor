@@ -1,0 +1,71 @@
+HOME NOC: your own live network dashboard for Windows
+
+START
+1. Close the black window of the old version, if it is open.
+2. Install Python 3.9 or newer from https://www.python.org/downloads/ if you do not have it.
+3. Right-click the zip, choose Extract All.
+4. Double-click START.bat. Your browser opens http://127.0.0.1:8770
+   Do not open index.html yourself: it has no data without START.bat.
+5. To stop, close the black window.
+If Windows Firewall asks about Python, allow Private networks. That lets phones, PCs, TVs and repeaters tell the app what they are.
+"PREVIEW WITH SAMPLE DATA.bat" shows a made-up network. Nothing in it is real.
+
+THE PAGES
+- Home: is it working, what to do next, the live world map, and what your internet is good for right now.
+- Devices: everything on your network, who uses the most data, and a question about each device you have not confirmed.
+- Internet: speed and outages, game ping, where your data goes, better Wi-Fi channel.
+- Safety: security check, this PC's protection, programs using the internet.
+- Learn: what the words mean, and a practice game.
+Settings (top right) has Technical details, which shows addresses, ports and exact times.
+
+MORE ABOUT SOME PARTS
+- Data use: whole-house totals need UPnP on in the router. Numbers for every device need an OpenWrt router with luci-app-nlbwmon,
+  or a MikroTik router with RouterOS 7.9 or newer and its www service on. Otherwise you see this PC only.
+  Data is counted only while Home NOC runs. The router password is kept in memory and forgotten when you close the app.
+- Slowest hours: speed tests run by themselves every 3 hours, about 7 to 28 MB each (up to about 7 GB a month). Change or stop this on the tile.
+- Provider report: fill in your provider and plan speed, then download the PDF. Last month's report is also saved in the reports folder.
+- Security check: looks for risky open ports on routers, repeaters and cameras once a day. It guesses no passwords and changes nothing.
+- Wi-Fi channels: listens to nearby networks and suggests the quietest channel. You make the change in your router.
+
+UPDATING
+Extract the new zip over the old folder and choose Replace. Your names, alerts and history are kept.
+
+HOW IT TELLS WHAT A DEVICE IS
+- It combines the maker, the name, open services, how the device answers a ping (Windows differs from phones),
+  and the message a device sends when it joins the Wi-Fi, which often says Android, Windows or iPhone.
+- A repeater can answer for the devices behind it. Those show their own type if they give a clue, otherwise "Unknown device".
+- Not sure about one? Turn Wi-Fi off and on again on it while Home NOC is open, or click it and choose the type yourself.
+
+WHEN A DEVICE LEAVES
+- Every known device is checked every few seconds. After about 15 seconds without an answer it shows as gone, and it returns within seconds.
+- A sleeping phone can look gone for a moment. The app then waits longer for that phone.
+- Behind some repeaters a device that never answers pings can keep showing, because the repeater answers for it. Click it to see if that is so.
+
+IF DEVICES ARE MISSING
+- Use your main Wi-Fi, not the guest network.
+- In the router settings, turn off "AP isolation" or "client isolation".
+- Sleeping phones may take a minute to answer. Open Devices and press Look again.
+- Turn off a VPN if one is running.
+- Send homenoc.log if something fails.
+
+WHAT IT CANNOT KNOW
+- How much data other devices use. Only the router can see that.
+- Exactly where a machine on the internet stands. It shows who owns it and where the owner is registered, and works out the
+  greatest possible distance from the reply time.
+- For certain what every device is. Guesses show how sure they are, and you can correct them.
+- Which devices sit behind some repeaters. It shows this when the repeater reveals it.
+
+WHAT IT SENDS
+- It also listens for the messages devices send to the whole network when they join (names and system only, kept on this PC).
+- On your network: UPnP questions to the router (data totals, opened ports), a request to every local address, a check of 23 common ports on each device found, and "who are you" questions.
+- While the Game ping page is open: pings to Valve and Epic Games, or short connections to Amazon data centres, every few seconds. For CS2 it
+  downloads Valve's public server list once a day.
+- On the internet: small requests to Amazon data centres (one per city), Google, YouTube, WhatsApp, Instagram, Facebook, Netflix,
+  Microsoft, GitHub, Wikipedia and Cloudflare; connection checks to 1.1.1.1 and 8.8.8.8; hop traces to the place you choose, and the addresses on the way, sent to Google DNS (or Cloudflare)
+  to look up their owners in the Team Cymru list;
+  speed tests to speed.cloudflare.com, by schedule and when you press the button.
+- Nothing about you or your devices is uploaded. The page opens only on this PC.
+- Your device names, alerts and history stay in homenoc_data.json in this folder.
+Use it only on your own network. At an office, ask IT first.
+
+CREDITS: device makers from the IEEE registry (oui-data), map from Natural Earth, Archivo typeface (SIL Open Font License).
