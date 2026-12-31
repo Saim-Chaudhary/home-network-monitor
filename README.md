@@ -12,7 +12,7 @@
   <img src="https://cdn.jsdelivr.net/npm/devicon@2.18.0/icons/windows11/windows11-original.svg" alt="Windows" title="Windows" width="46" height="46">
 </p>
 
-<p align="center"><a href="#get-started">Get started</a> · <a href="#what-you-get">What you get</a> · <a href="#privacy">Privacy</a> · <a href="#questions">Questions</a> · <a href="docs/MANUAL.txt">Full manual</a></p>
+<p align="center"><a href="https://saim-chaudhary.github.io/home-network-monitor/"><b>Website</b></a> · <a href="#get-started">Get started</a> · <a href="#what-you-get">What you get</a> · <a href="#privacy">Privacy</a> · <a href="#questions">Questions</a> · <a href="docs/MANUAL.txt">Full manual</a></p>
 
 <img src="docs/home.gif" alt="Home page of the dashboard with internet status, a to-do list and a live world map of server response times" width="100%">
 
