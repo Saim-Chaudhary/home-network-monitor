@@ -1,0 +1,9 @@
+* text=auto
+# Windows needs these exactly as they are
+*.bat -text
+*.woff2 binary
+*.gif binary
+*.png binary
+# Keep GitHub's language bar honest
+data/vendors.json linguist-generated
+web/geo.js linguist-generated
